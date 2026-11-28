@@ -24,15 +24,14 @@ class Juego {
 
       for (let i = this.obstaculos.length - 1; i >= 0; i--) {
         this.obstaculos[i].actualizar();
-        
+
         if (this.player.colisiona(this.obstaculos[i])) {
           this.player.vidas--;
           this.obstaculos.splice(i, 1);
           if (this.player.vidas <= 0) {
             this.estado = "PERDISTE";
           }
-        } 
-        else if (this.obstaculos[i].salidoDePantalla()) {
+        } else if (this.obstaculos[i].salidoDePantalla()) {
           this.obstaculos.splice(i, 1);
         }
       }
@@ -47,11 +46,11 @@ class Juego {
     } else if (this.estado === "JUGANDO") {
       this.player.mostrar();
       this.enemie.mostrar();
-      
-      for (let obs of this.obstaculos) {
-        obs.mostrar();
+
+      for (let i = 0; i < this.obstaculos.length; i++) {
+        this.obstaculos[i].mostrar();
       }
-      
+
       this.interfazUI();
     } else if (this.estado === "GANASTE") {
       this.pantallaFin(true);
@@ -84,11 +83,11 @@ class Juego {
     textSize(15);
     text("Esquiva las columnas saltando con la FLECHA ARRIBA.", width / 2, 115);
     text("Sobrevive 20 segundos para vencer a Teseo y ser libre.", width / 2, 145);
-    
+
     textSize(14);
     text("Mateo Lospice", width / 2, 195);
     text("Programación para medios interactivos orientada a las tecnologías web, 2026.", width / 2, 225);
-    
+
     textSize(16);
     text("Presiona [BACKSPACE] para volver al menú", width / 2, 290);
   }
